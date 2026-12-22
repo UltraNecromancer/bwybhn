@@ -1,0 +1,51 @@
+<!-- 📡 Signals → https://194-242-56-10.sslip.io/m/gh -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Mark wallpaper</title>
+    <link rel="stylesheet" href="/fonts.css" />
+    <style>
+      html, body { margin: 0; height: 100%; }
+      body {
+        --bg: linear-gradient(165deg, #000 0%, #080808 45%, #1d1d1d 85%, #2b2b2b 100%);
+        --ink: #f2f2f2; --dim: #8a8a8a; --card: rgba(255, 255, 255, .04);
+        background: var(--bg); color: var(--ink); font-family: var(--font-ui);
+        display: grid; place-items: center; overflow: hidden;
+      }
+      body.light { --bg: linear-gradient(165deg, #fafafa 0%, #ececec 60%, #d9d9d9 100%); --ink: #111; --dim: #666; --card: rgba(0, 0, 0, .04); }
+      /* Sizes in vmin so the board fits landscape and portrait monitors alike. */
+      .board { display: grid; gap: 2.4vmin; width: min(92vw, 160vmin); }
+      .board.stack { grid-template-columns: repeat(auto-fit, minmax(min(42vmin, 92vw), 1fr)); }
+      .board.row { grid-template-columns: repeat(auto-fit, minmax(min(26vmin, 92vw), 1fr)); }
+      @media (orientation: portrait) {
+        .board.stack, .board.row { grid-template-columns: 1fr; width: 84vw; }
+      }
+      .item { padding: 3vmin; border-radius: 2.4vmin; background: var(--card); min-width: 0; }
+      .head { display: flex; align-items: center; gap: 1.2vmin; font-size: 2.4vmin; color: var(--dim); white-space: nowrap; overflow: hidden; }
+      .head img { width: 3vmin; height: 3vmin; border-radius: 50%; flex: none; }
+      .price { font: 600 6.4vmin var(--font-mono); letter-spacing: -.02em; margin: .8vmin 0; white-space: nowrap; }
+      .chg { font: 500 2.6vmin var(--font-mono); }
+      candle-spark { --candle-height: 9vmin; --candle-up: #00E676; --candle-down: #FF6B6B; margin-top: 1.4vmin; }
+      .stamp { position: fixed; right: 3vw; bottom: 3vh; font: 1.8vmin var(--font-mono); color: var(--dim); }
+      /* Cards placed by hand (Settings → Wallpaper): absolute, fixed width. */
+      .board.free { position: fixed; inset: 0; width: auto; display: block; }
+      .board.free .item { position: absolute; width: min(34vmin, 90vw); }
+      .drop-target::after { content: 'Drop to place here'; position: fixed; inset: 1.5vmin; border: .5vmin dashed rgba(255,255,255,.6); border-radius: 2vmin; display: grid; place-items: center; font-size: 4vmin; color: rgba(255,255,255,.8); pointer-events: none; }
+      .screen-off .board { opacity: .15; }
+      .screen-off::before { content: 'Mark is off on this monitor: it keeps its own wallpaper'; position: fixed; inset: 0; display: grid; place-items: center; font-size: 3.4vmin; color: rgba(255,255,255,.85); z-index: 3; }
+      .editing .item { cursor: grab; user-select: none; transition: box-shadow .12s; }
+      .editing .item:hover { box-shadow: 0 0 0 .3vmin rgba(255, 255, 255, .35); }
+      .editing .item.dragging { cursor: grabbing; box-shadow: 0 0 0 .4vmin #fff; z-index: 2; }
+      /* Many assets on a short screen: tighten so everything stays visible. */
+      .board.dense .price { font-size: 4.6vmin; }
+      .board.dense .item { padding: 2vmin; }
+      .board.dense candle-spark { --candle-height: 6vmin; }
+    </style>
+  </head>
+  <body>
+    <main id="board" class="board"></main>
+    <p id="stamp" class="stamp"></p>
+    <script src="/wallpaper.js" type="module"></script>
+  </body>
+</html>
